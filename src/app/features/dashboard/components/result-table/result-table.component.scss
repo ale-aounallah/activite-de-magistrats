@@ -1,0 +1,100 @@
+:host .p-datatable-tbody > tr,
+:host tbody > tr {
+  --category-color: #64748b;
+  --bar-fill-width: 0%;
+}
+
+:host .p-datatable-tbody > tr .pill,
+:host tbody > tr .pill {
+  border-color: var(--category-color);
+}
+
+:host .p-datatable-tbody > tr .dot,
+:host tbody > tr .dot {
+  background: var(--category-color);
+}
+
+:host .p-datatable-tbody > tr .bar-fill,
+:host tbody > tr .bar-fill {
+  width: var(--bar-fill-width);
+  background: var(--category-color);
+}
+
+:host ::ng-deep table {
+  min-width: 40rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  border: 1.5px solid;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.mag-badge {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  margin: 1px 2px;
+  font-weight: 500;
+  background: #f0f4ff;
+  color: #1d4ed8;
+}
+
+.mag-badge.specialist {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.bar-track {
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+  min-width: 80px;
+}
+
+.load-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.load-cell .bar-track {
+  flex: 1;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s;
+}
+
+.val {
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.legend {
+  font-size: 0.72rem;
+  color: #6b7280;
+  padding-top: 0.5rem;
+}
+
+.legend-blue {
+  color: #1d4ed8;
+  font-weight: 600;
+}

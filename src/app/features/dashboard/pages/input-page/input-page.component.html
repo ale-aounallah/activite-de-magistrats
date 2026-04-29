@@ -1,0 +1,16 @@
+<div class="page-grid">
+  <p-card>
+    <div class="card-header">
+      <div>
+        <div class="card-title">{{ 'inputPage.assignmentsTitle' | translate }}</div>
+        <div class="card-subtitle">{{ 'inputPage.allMagistratesAllPeriods' | translate }}</div>
+      </div>
+      <div class="card-meta">
+        {{ magistratesCount }} {{ 'stats.magistrates' | translate }} · {{ assignmentsCount }}
+        {{ 'stats.assignments' | translate }}
+      </div>
+    </div>
+
+    <app-raw-table [rows]="rows" />
+  </p-card>
+</div>

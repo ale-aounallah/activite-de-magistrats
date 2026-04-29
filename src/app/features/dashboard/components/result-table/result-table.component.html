@@ -1,0 +1,52 @@
+<p-table [value]="rows" styleClass="result-loads-table">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>{{ 'table.category' | translate }}</th>
+      <th>{{ 'stats.magistrates' | translate }}</th>
+      <th>{{ 'output.avgEtpPerDayByCategory' | translate }}</th>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-row>
+    <tr [tableRowColor]="row.category.color" [tableRowBarPct]="toPercent(row.averageLoad)">
+      <td>
+        <span class="pill">
+          <span class="dot"></span>
+          {{ row.category.label }}
+        </span>
+      </td>
+
+      <td>
+        @for (m of row.magistrates; track m.id) {
+          <span
+            class="mag-badge"
+            [class.specialist]="!m.isPolyvalent"
+            [title]="
+              (m.isPolyvalent ? 'magistrate.polyvalent' : 'magistrate.specialized') | translate
+            "
+          >
+            {{ m.firstName[0] }}. {{ m.lastName }}
+          </span>
+        }
+      </td>
+
+      <td>
+        <div class="load-cell">
+          <div class="bar-track">
+            <div class="bar-fill"></div>
+          </div>
+          <span class="val">{{ row.averageLoad | number: '1.2-2' }}</span>
+        </div>
+      </td>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="footer">
+    <tr>
+      <td colspan="3" class="legend">
+        <span class="legend-blue">{{ 'magistrate.polyvalent' | translate }}</span>
+        &nbsp;·&nbsp; {{ 'table.businessDays' | translate }}
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

@@ -1,0 +1,21 @@
+@use './variables' as *;
+@use './themes' as *;
+@use './typography' as *;
+
+/* Minimal reset */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f8fafc;
+  color: rgba(15, 23, 42, 0.92);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+

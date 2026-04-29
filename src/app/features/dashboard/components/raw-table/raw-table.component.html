@@ -1,0 +1,84 @@
+<p-table
+  [value]="rows"
+  [scrollable]="true"
+  scrollHeight="60vh"
+  styleClass="affectations-table"
+  rowGroupMode="rowspan"
+  groupRowsBy="magistrateId"
+  dataKey="magistrateId"
+  sortField="magistrateId"
+  [sortOrder]="1"
+  sortMode="single"
+  responsiveLayout="scroll"
+>
+  <ng-template pTemplate="header">
+    <tr>
+      <th class="th-magistrate">{{ 'table.magistrate' | translate }}</th>
+      <th>{{ 'table.category' | translate }}</th>
+      <th>{{ 'table.litigation' | translate }}</th>
+      <th>{{ 'table.period' | translate }}</th>
+      <th class="col-days">{{ 'table.businessDays' | translate }}</th>
+      <th class="col-etp-bar">{{ 'table.allocatedEtp' | translate }}</th>
+      <th class="col-total">{{ 'table.totalEtp' | translate }}</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-row let-rowgroup="rowgroup" let-rowspan="rowspan">
+    <tr
+      [class.group-start]="rowgroup"
+      [tableRowColor]="row.category.color"
+      [tableRowBarPct]="toPercent(row.etp)"
+    >
+      @if (rowgroup) {
+        <td [attr.rowspan]="rowspan">
+          <div class="magistrate-cell">
+            <div class="avatar">
+              {{ initials(row.magistrate.firstName, row.magistrate.lastName) }}
+            </div>
+            <div class="magistrate-text">
+              <div class="magistrate-name">
+                {{ row.magistrate.firstName }} {{ row.magistrate.lastName }}
+              </div>
+              <div class="magistrate-sub">
+                {{
+                  (row.magistrate.isPolyvalent ? 'magistrate.polyvalent' : 'magistrate.specialized')
+                    | translate
+                }}
+              </div>
+            </div>
+          </div>
+        </td>
+      }
+      <td>
+        <span class="pill">
+          <span class="dot"></span>
+          {{ row.category.label }}
+        </span>
+      </td>
+      <td>{{ row.contentieux }}</td>
+      <td>{{ row.periodLabel }}</td>
+      <td class="col-days">{{ row.businessDays }} {{ 'table.daysAbbrev' | translate }}</td>
+      <td class="col-etp-bar">
+        <div class="etp-bar">
+          <div class="etp-track">
+            <div class="etp-fill"></div>
+          </div>
+          <span class="etp-value">
+            {{ formatEtp(row.etp) }}
+          </span>
+        </div>
+      </td>
+      @if (rowgroup) {
+        <td [attr.rowspan]="rowspan" class="col-total">
+          <div class="total-etp">
+            <span>{{ formatEtp(row.totalEtpForMagistrate) }}</span>
+            @if (isOkTotal(row.allocatedPeakEtp)) {
+              <i class="pi pi-check total-ok"></i>
+            } @else {
+              <i class="pi pi-exclamation-triangle total-warn"></i>
+            }
+          </div>
+        </td>
+      }
+    </tr>
+  </ng-template>
+</p-table>

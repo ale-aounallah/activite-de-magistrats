@@ -1,0 +1,107 @@
+<div class="page-grid">
+  <div class="result-header">
+    @if ((result?.stats?.assignmentsCount ?? 0) > 0) {
+      <button
+        pButton
+        type="button"
+        [label]="'common.changePeriod' | translate"
+        icon="pi pi-arrow-left"
+        class="p-button-text"
+        (click)="back()"
+      ></button>
+    }
+  </div>
+
+  @if (result; as r) {
+    @if (r.stats.assignmentsCount > 0) {
+      <app-stats-bar [stats]="r.stats" [categoriesHint]="categoriesHint" />
+
+      <p-card>
+        <div class="card-header card-header--assignments">
+          <div class="assignments-head">
+            <div class="card-title">{{ 'resultPage.assignmentsTitle' | translate }}</div>
+            <div class="assignments-scope">
+              <span class="assignments-scope__label">{{
+                'resultPage.assignmentsScopeLabel' | translate
+              }}</span>
+              <span class="period-chip">
+                <i class="pi pi-calendar" aria-hidden="true"></i>
+                {{ selectedPeriodLabel }}
+              </span>
+            </div>
+            <p class="assignments-scope__hint">
+              {{ 'resultPage.assignmentsScopeHint' | translate }}
+            </p>
+          </div>
+          <div class="card-meta card-meta--chips">
+            <span class="meta-chip">
+              <strong>{{ r.stats.magistratesCount }}</strong>
+              {{ 'stats.magistrates' | translate }}
+            </span>
+            <span class="meta-chip">
+              <strong>{{ r.stats.assignmentsCount }}</strong>
+              {{ 'stats.assignments' | translate }}
+            </span>
+          </div>
+        </div>
+
+        <app-raw-table [rows]="r.assignments" />
+      </p-card>
+
+      <p-card>
+        <div class="card-header">
+          <div>
+            <div class="card-title">{{ 'resultPage.synthesisTitle' | translate }}</div>
+            <div class="card-subtitle card-subtitle--synthesis">
+              <span class="scope-eyebrow">{{ 'common.analysis' | translate }}</span>
+              <span class="period-chip period-chip--sm">
+                <i class="pi pi-calendar" aria-hidden="true"></i>
+                {{ selectedPeriodLabel }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="output-grid">
+          <div class="output-panel">
+            <div class="panel-title">{{ 'output.avgEtpPerDayByCategory' | translate }}</div>
+            <p-chart type="bar" [data]="chartData" [options]="chartOptions" height="260px" />
+          </div>
+
+          <div class="output-panel">
+            <div class="panel-title">{{ 'output.computedLoadsTable' | translate }}</div>
+            <app-result-table [rows]="r.loadsByCategory" />
+          </div>
+        </div>
+      </p-card>
+    } @else {
+      <p-card>
+        <div class="card-header">
+          <div>
+            <div class="card-title">{{ 'resultPage.empty.title' | translate }}</div>
+            <div class="card-subtitle">{{ 'resultPage.empty.subtitle' | translate }}</div>
+          </div>
+        </div>
+
+        <div class="empty-state">
+          <div class="empty-icon"><i class="pi pi-inbox"></i></div>
+          <div class="empty-text">
+            <div class="empty-title">{{ 'resultPage.empty.panelTitle' | translate }}</div>
+            <div class="empty-subtitle">
+              {{ 'resultPage.empty.panelSubtitle' | translate }}
+            </div>
+          </div>
+          <div class="empty-actions">
+            <button
+              pButton
+              type="button"
+              [label]="'common.changePeriod' | translate"
+              icon="pi pi-calendar"
+              (click)="back()"
+            ></button>
+          </div>
+        </div>
+      </p-card>
+    }
+  }
+</div>

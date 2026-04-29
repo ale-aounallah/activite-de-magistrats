@@ -1,0 +1,35 @@
+<div class="stats-grid">
+  <p-card>
+    <div class="stat">
+      <div class="stat-label">{{ 'stats.assignments' | translate }}</div>
+      <div class="stat-value">{{ stats.assignmentsCount }}</div>
+      <div class="stat-sub">{{ 'stats.onPeriod' | translate }}</div>
+    </div>
+  </p-card>
+
+  <p-card>
+    <div class="stat">
+      <div class="stat-label">{{ 'stats.magistrates' | translate }}</div>
+      <div class="stat-value">{{ stats.magistratesCount }}</div>
+      <div class="stat-sub">
+        {{ 'stats.includingPolyvalent' | translate: { count: stats.polyvalentCount } }}
+      </div>
+    </div>
+  </p-card>
+
+  <p-card>
+    <div class="stat">
+      <div class="stat-label">{{ 'stats.categories' | translate }}</div>
+      <div class="stat-value">{{ stats.categoriesCount }}</div>
+      <div class="stat-sub">{{ categoriesHint || ('stats.categoriesHint' | translate) }}</div>
+    </div>
+  </p-card>
+
+  <p-card>
+    <div class="stat">
+      <div class="stat-label">{{ 'stats.globalLoad' | translate }}</div>
+      <div class="stat-value">{{ stats.globalAverageLoad | number: '1.2-2' }}</div>
+      <div class="stat-sub">{{ 'stats.etpPerDayAvg' | translate }}</div>
+    </div>
+  </p-card>
+</div>

@@ -1,0 +1,59 @@
+{
+  "common": {
+    "calculate": "Calculate",
+    "changePeriod": "Change period",
+    "selectPeriodPlaceholder": "Select a period",
+    "analysis": "Analysis",
+    "input": "INPUT"
+  },
+  "dashboard": {
+    "title": "Magistrates allocation"
+  },
+  "inputPage": {
+    "assignmentsTitle": "Assignments",
+    "allMagistratesAllPeriods": "All magistrates (all periods)"
+  },
+  "resultPage": {
+    "assignmentsTitle": "Assignments",
+    "allMagistrates": "All magistrates",
+    "allMagistratesOnPeriod": "All magistrates for the period",
+    "assignmentsScopeLabel": "Analyzed period",
+    "assignmentsScopeHint": "Detailed view: each row is one assignment within this date range.",
+    "synthesisTitle": "Workload summary",
+    "empty": {
+      "title": "No data available",
+      "subtitle": "The selected period contains no assignments.",
+      "panelTitle": "No assignments in this period",
+      "panelSubtitle": "Try another period (or expand the date range) to display results."
+    }
+  },
+  "table": {
+    "magistrate": "Magistrate",
+    "category": "Category",
+    "litigation": "Litigation",
+    "period": "Period",
+    "businessDays": "Business days",
+    "allocatedEtp": "Allocated FTE",
+    "totalEtp": "Total FTE",
+    "daysAbbrev": "d"
+  },
+  "output": {
+    "avgEtpPerDayByCategory": "Average FTE/day by category",
+    "computedLoadsTable": "Computed workloads"
+  },
+  "magistrate": {
+    "polyvalent": "Generalist",
+    "specialized": "Specialist"
+  },
+  "stats": {
+    "assignments": "Assignments",
+    "onPeriod": "in the period",
+    "magistrates": "Magistrates",
+    "includingPolyvalent": "including {{count}} generalists",
+    "categories": "Categories",
+    "categoriesHint": "Criminal, Civil",
+    "globalLoad": "Overall load",
+    "etpPerDayAvg": "FTE/day · avg"
+  }
+}
+

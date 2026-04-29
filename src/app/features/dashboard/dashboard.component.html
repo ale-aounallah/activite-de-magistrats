@@ -1,0 +1,17 @@
+<p-toolbar class="app-toolbar">
+  <div class="p-toolbar-group-start">
+    <div class="app-title">{{ 'dashboard.title' | translate }}</div>
+  </div>
+  <div class="p-toolbar-group-end">
+    <app-period-picker
+      class="toolbar-period-picker"
+      [class.toolbar-period-picker--hidden]="!showPeriodPicker"
+      [defaultPeriod]="defaultPeriod"
+      (periodSelected)="onPeriodSelected($event)"
+    />
+  </div>
+</p-toolbar>
+
+<main class="app-page">
+  <router-outlet />
+</main>

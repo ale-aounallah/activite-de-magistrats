@@ -1,0 +1,59 @@
+{
+  "common": {
+    "calculate": "Calculer",
+    "changePeriod": "Changer la période",
+    "selectPeriodPlaceholder": "Sélectionnez une période",
+    "analysis": "Analyse",
+    "input": "INPUT"
+  },
+  "dashboard": {
+    "title": "Répartition des Magistrats"
+  },
+  "inputPage": {
+    "assignmentsTitle": "Affectations",
+    "allMagistratesAllPeriods": "Tous les magistrats (toutes périodes)"
+  },
+  "resultPage": {
+    "assignmentsTitle": "Affectations",
+    "allMagistrates": "Tous les magistrats",
+    "allMagistratesOnPeriod": "Tous les magistrats sur la période",
+    "assignmentsScopeLabel": "Période analysée",
+    "assignmentsScopeHint": "Vue détaillée : chaque ligne correspond à une affectation sur cette plage de dates.",
+    "synthesisTitle": "Synthèse des charges",
+    "empty": {
+      "title": "Aucune donnée disponible",
+      "subtitle": "La période sélectionnée ne contient aucune affectation.",
+      "panelTitle": "Aucune affectation sur cette période",
+      "panelSubtitle": "Essayez une autre période (ou élargissez la plage de dates) pour afficher des résultats."
+    }
+  },
+  "table": {
+    "magistrate": "Magistrat",
+    "category": "Catégorie",
+    "litigation": "Contentieux",
+    "period": "Période",
+    "businessDays": "Jours ouvrables",
+    "allocatedEtp": "ETP alloué",
+    "totalEtp": "Total ETP",
+    "daysAbbrev": "j"
+  },
+  "output": {
+    "avgEtpPerDayByCategory": "Charge moyenne ETP/jour par catégorie",
+    "computedLoadsTable": "Tableau des charges calculées"
+  },
+  "magistrate": {
+    "polyvalent": "Polyvalent",
+    "specialized": "Spécialisé"
+  },
+  "stats": {
+    "assignments": "Affectations",
+    "onPeriod": "sur la période",
+    "magistrates": "Magistrats",
+    "includingPolyvalent": "dont {{count}} polyvalents",
+    "categories": "Catégories",
+    "categoriesHint": "Pénal, Civil",
+    "globalLoad": "Charge globale",
+    "etpPerDayAvg": "ETP/j · moyen"
+  }
+}
+

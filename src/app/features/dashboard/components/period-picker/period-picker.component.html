@@ -1,0 +1,21 @@
+<div class="period-picker">
+  <p-datepicker
+    [(ngModel)]="periodRange"
+    selectionMode="range"
+    [showIcon]="true"
+    [readonlyInput]="true"
+    [maxDate]="today"
+    dateFormat="dd/mm/yy"
+    [placeholder]="'common.selectPeriodPlaceholder' | translate"
+    inputId="period"
+  />
+
+  <button
+    pButton
+    type="button"
+    [label]="'common.calculate' | translate"
+    icon="pi pi-calculator"
+    [disabled]="!canCompute()"
+    (click)="emitPeriod()"
+  ></button>
+</div>
