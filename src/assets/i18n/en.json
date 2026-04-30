@@ -6,6 +6,9 @@
     "analysis": "Analysis",
     "input": "INPUT"
   },
+  "periodPicker": {
+    "noBusinessDays": "The selected period has no business days. Please choose a date between Monday and Friday."
+  },
   "dashboard": {
     "title": "Magistrates allocation"
   },
@@ -53,7 +56,8 @@
     "categories": "Categories",
     "categoriesHint": "Criminal, Civil",
     "globalLoad": "Overall load",
-    "etpPerDayAvg": "FTE/day · avg"
+    "etpPerDayAvg": "FTE/day · avg",
+    "etpPerDayAvgNa": "Not applicable (no business days in the period)"
   }
 }
 

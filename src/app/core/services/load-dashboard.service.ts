@@ -17,7 +17,8 @@ export interface DashboardStats {
   assignmentsCount: number;
   magistratesCount: number;
   categoriesCount: number;
-  globalAverageLoad: number;
+  /** Moyenne ETP/jour ouvrable ; `null` si la période ne contient aucun jour ouvrable (non applicable). */
+  globalAverageLoad: number | null;
   polyvalentCount: number;
 }
 
@@ -161,7 +162,8 @@ export class LoadDashboardService {
         businessDays: businessDaysInclusive(effectiveStart, effectiveEnd),
         etp: a.etp,
         allocatedPeakEtp: peak,
-        totalEtpForMagistrate: 1,
+        /** Pic d’ETP simultané sur la période (même valeur que la colonne « contrainte 1 ETP »). */
+        totalEtpForMagistrate: peak,
         isOverAllocated: peak > 1.0001,
         assignment: a,
       };
@@ -209,7 +211,8 @@ export class LoadDashboardService {
     // Moyenne pondérée globale (jours ouvrables)
     const totalEtpDaySum = assignmentRows.reduce((sum, r) => sum + r.businessDays * r.etp, 0);
     const totalDaySum = assignmentRows.reduce((sum, r) => sum + r.businessDays, 0);
-    const globalAverageLoad = totalDaySum === 0 ? 0 : round2(totalEtpDaySum / totalDaySum);
+    const globalAverageLoad =
+      totalDaySum === 0 ? null : round2(totalEtpDaySum / totalDaySum);
 
     const magistrateIds = new Set(assignmentRows.map((r) => r.magistrateId));
     const magistratesInPeriod = MAGISTRATES.filter((m) => magistrateIds.has(m.id));

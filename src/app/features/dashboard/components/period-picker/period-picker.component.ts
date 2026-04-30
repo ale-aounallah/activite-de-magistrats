@@ -5,6 +5,7 @@ import { DatePickerModule } from 'primeng/datepicker';
 import { TranslateModule } from '@ngx-translate/core';
 
 import type { Period } from '../../../../core/models/load.models';
+import { businessDaysInclusive, toUtcDateOnlyFromLocal } from '../../../../core/domain/date.utils';
 
 @Component({
   selector: 'app-period-picker',
@@ -32,25 +33,33 @@ export class PeriodPickerComponent {
     this.periodRange = [new Date(this.defaultPeriod.start), new Date(this.defaultPeriod.end)];
   }
 
-  private toUtcDateOnlyFromLocal(d: Date): Date {
-    return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  businessDaysInSelection(): number | null {
+    if (
+      !Array.isArray(this.periodRange) ||
+      this.periodRange.length !== 2 ||
+      !(this.periodRange[0] instanceof Date) ||
+      !(this.periodRange[1] instanceof Date)
+    ) {
+      return null;
+    }
+
+    const [start, end] = this.periodRange as [Date, Date];
+    const s = toUtcDateOnlyFromLocal(start);
+    const e = toUtcDateOnlyFromLocal(end);
+    return businessDaysInclusive(s, e);
   }
 
   canCompute(): boolean {
-    return (
-      Array.isArray(this.periodRange) &&
-      this.periodRange.length === 2 &&
-      this.periodRange[0] instanceof Date &&
-      this.periodRange[1] instanceof Date
-    );
+    const days = this.businessDaysInSelection();
+    return typeof days === 'number' && days > 0;
   }
 
   emitPeriod(): void {
     if (!this.canCompute()) return;
     const [start, end] = this.periodRange as [Date, Date];
     this.periodSelected.emit({
-      start: this.toUtcDateOnlyFromLocal(start),
-      end: this.toUtcDateOnlyFromLocal(end),
+      start: toUtcDateOnlyFromLocal(start),
+      end: toUtcDateOnlyFromLocal(end),
     });
   }
 }

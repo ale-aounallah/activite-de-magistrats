@@ -14,6 +14,10 @@ export function toIsoDateOnly(d: Date): IsoDateString {
   return d.toISOString().slice(0, 10);
 }
 
+export function toUtcDateOnlyFromLocal(d: Date): Date {
+  return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+}
+
 export function maxDate(a: Date, b: Date): Date {
   return a.getTime() >= b.getTime() ? a : b;
 }

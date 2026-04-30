@@ -18,4 +18,11 @@
     [disabled]="!canCompute()"
     (click)="emitPeriod()"
   ></button>
+
+  @if (businessDaysInSelection() === 0) {
+    <div class="app-warning-banner" role="alert" aria-live="polite">
+      <i class="pi pi-exclamation-triangle" aria-hidden="true"></i>
+      <span>{{ 'periodPicker.noBusinessDays' | translate }}</span>
+    </div>
+  }
 </div>

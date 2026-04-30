@@ -1,35 +1,67 @@
 <div class="stats-grid">
-  <p-card>
-    <div class="stat">
+  <p-card styleClass="stat-card stat-card--blue">
+    <div class="stat stat--with-icon stat--center">
+      <div class="stat-icon" aria-hidden="true"><i class="pi pi-list"></i></div>
       <div class="stat-label">{{ 'stats.assignments' | translate }}</div>
       <div class="stat-value">{{ stats.assignmentsCount }}</div>
       <div class="stat-sub">{{ 'stats.onPeriod' | translate }}</div>
-    </div>
-  </p-card>
-
-  <p-card>
-    <div class="stat">
-      <div class="stat-label">{{ 'stats.magistrates' | translate }}</div>
-      <div class="stat-value">{{ stats.magistratesCount }}</div>
-      <div class="stat-sub">
-        {{ 'stats.includingPolyvalent' | translate: { count: stats.polyvalentCount } }}
+      <div class="stat-mini stat-mini--tags">
+        @for (c of assignmentTags(); track c.label) {
+          <span class="cat-tag cat-tag--count" [ngStyle]="tagNgStyle(c.color)">
+            <span class="cat-tag__dot" aria-hidden="true" [ngStyle]="tagDotNgStyle(c.color)"></span>
+            <span class="cat-tag__text">{{ c.label }}</span>
+            <span class="cat-tag__count" [ngStyle]="tagCountNgStyle(c.color)">{{ c.count }}</span>
+          </span>
+        }
       </div>
     </div>
   </p-card>
 
-  <p-card>
-    <div class="stat">
-      <div class="stat-label">{{ 'stats.categories' | translate }}</div>
-      <div class="stat-value">{{ stats.categoriesCount }}</div>
-      <div class="stat-sub">{{ categoriesHint || ('stats.categoriesHint' | translate) }}</div>
+  <p-card styleClass="stat-card stat-card--green">
+    <div class="stat stat--with-icon stat--center">
+      <div class="stat-icon" aria-hidden="true"><i class="pi pi-users"></i></div>
+      <div class="stat-label">{{ 'stats.magistrates' | translate }}</div>
+      <div class="stat-value">{{ stats.magistratesCount }}</div>
+      <div class="stat-sub">{{ 'stats.includingPolyvalent' | translate: { count: stats.polyvalentCount } }}</div>
     </div>
   </p-card>
 
-  <p-card>
-    <div class="stat">
+  <p-card styleClass="stat-card stat-card--purple">
+    <div class="stat stat--with-icon stat--center">
+      <div class="stat-icon" aria-hidden="true"><i class="pi pi-tags"></i></div>
+      <div class="stat-label">{{ 'stats.categories' | translate }}</div>
+      <div class="stat-value">{{ stats.categoriesCount }}</div>
+      <div class="stat-sub">{{ categoriesHint || ('stats.categoriesHint' | translate) }}</div>
+      <div class="stat-mini stat-mini--tags">
+        @for (c of categoryTags(); track c.label) {
+          <span class="cat-tag" [ngStyle]="tagNgStyle(c.color)">
+            <span class="cat-tag__dot" aria-hidden="true" [ngStyle]="tagDotNgStyle(c.color)"></span>
+            <span class="cat-tag__text">{{ c.label }}</span>
+          </span>
+        }
+      </div>
+    </div>
+  </p-card>
+
+  <p-card styleClass="stat-card stat-card--orange">
+    <div class="stat stat--with-icon stat--center">
+      <div class="stat-icon" aria-hidden="true"><i class="pi pi-chart-bar"></i></div>
       <div class="stat-label">{{ 'stats.globalLoad' | translate }}</div>
-      <div class="stat-value">{{ stats.globalAverageLoad | number: '1.2-2' }}</div>
-      <div class="stat-sub">{{ 'stats.etpPerDayAvg' | translate }}</div>
+      <div class="stat-mini stat-mini--gauge">
+        <div class="stat-gauge-row stat-gauge-row--center">
+          @if (stats.globalAverageLoad === null) {
+            <div class="stat-value stat-value-na">—</div>
+            <div class="stat-sub">{{ 'stats.etpPerDayAvgNa' | translate }}</div>
+          } @else {
+            <div class="gauge gauge--xl" [style.--gauge-pct]="globalGaugePct() + '%'">
+              <div class="gauge__inner gauge__inner--xl">
+                <div class="gauge__pct">{{ globalGaugePct() }}%</div>
+                <div class="gauge__sub">{{ 'stats.etpPerDayAvg' | translate }}</div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
     </div>
   </p-card>
 </div>

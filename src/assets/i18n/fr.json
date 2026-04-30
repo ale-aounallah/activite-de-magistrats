@@ -6,6 +6,9 @@
     "analysis": "Analyse",
     "input": "INPUT"
   },
+  "periodPicker": {
+    "noBusinessDays": "La période sélectionnée ne contient aucun jour ouvrable. Choisissez une date entre lundi et vendredi."
+  },
   "dashboard": {
     "title": "Répartition des Magistrats"
   },
@@ -53,7 +56,8 @@
     "categories": "Catégories",
     "categoriesHint": "Pénal, Civil",
     "globalLoad": "Charge globale",
-    "etpPerDayAvg": "ETP/j · moyen"
+    "etpPerDayAvg": "ETP/j · moyen",
+    "etpPerDayAvgNa": "Non applicable (aucun jour ouvrable dans la période)"
   }
 }
 

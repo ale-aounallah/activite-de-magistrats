@@ -5,9 +5,15 @@
         <div class="card-title">{{ 'inputPage.assignmentsTitle' | translate }}</div>
         <div class="card-subtitle">{{ 'inputPage.allMagistratesAllPeriods' | translate }}</div>
       </div>
-      <div class="card-meta">
-        {{ magistratesCount }} {{ 'stats.magistrates' | translate }} · {{ assignmentsCount }}
-        {{ 'stats.assignments' | translate }}
+      <div class="card-meta card-meta--chips">
+        <span class="meta-chip meta-chip--blue">
+          <strong>{{ magistratesCount }}</strong>
+          {{ 'stats.magistrates' | translate }}
+        </span>
+        <span class="meta-chip meta-chip--yellow">
+          <strong>{{ assignmentsCount }}</strong>
+          {{ 'stats.assignments' | translate }}
+        </span>
       </div>
     </div>
 

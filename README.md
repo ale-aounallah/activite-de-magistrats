@@ -1,20 +1,20 @@
-# Dashboard d'activit� des magistrats
+# Dashboard d'activité des magistrats
 
 Ce repo contient ma proposition pour le test technique.
-L'id�e �tait simple : partir d'une logique de calcul qui posait probl�me, la corriger proprement, puis afficher le r�sultat dans une interface claire.
+L'idée était simple : partir d'une logique de calcul qui posait probléme, la corriger proprement, puis afficher le résultat dans une interface claire.
 
 ## Ce que fait l'application
 
-On choisit une p�riode, puis l'app affiche :
+On choisit une période, puis l'app affiche :
 
 - les affectations des magistrats,
-- les stats principales (magistrats, cat�gories, charge globale),
-- la charge moyenne ETP/jour par cat�gorie.
+- les stats principales (magistrats, catégories, charge globale),
+- la charge moyenne ETP/jour par catégorie.
 
-Il y a deux �crans :
+Il y a deux écrans :
 
-- **INPUT** : vision compl�te (toutes p�riodes),
-- **RESULT** : vision filtr�e sur la p�riode s�lectionn�e.
+- **INPUT** : vision compléte (toutes périodes),
+- **RESULT** : vision filtrée sur la période sélectionnée.
 
 ## Comment lancer le projet
 
@@ -31,50 +31,50 @@ Ensuite ouvre : `http://localhost:4200`
 npm test
 ```
 
-## Ce que j'ai corrig� c�t� logique
+## Ce que j'ai corrigé cété logique
 
-Le coeur du sujet �tait la fonction de calcul de charge moyenne.
-J'ai refait la logique pour qu'elle soit fiable sur les cas r�els :
+Le coeur du sujet était la fonction de calcul de charge moyenne.
+J'ai refait la logique pour qu'elle soit fiable sur les cas réels :
 
-- prise en compte correcte de l'intersection entre affectation et p�riode,
-- gestion propre des affectations hors p�riode,
-- agr�gation par cat�gorie plus lisible,
+- prise en compte correcte de l'intersection entre affectation et période,
+- gestion propre des affectations hors période,
+- agrégation par catégorie plus lisible,
 - protection contre les divisions foireuses,
-- erreur explicite quand la p�riode est invalide (`end < start`).
+- erreur explicite quand la période est invalide (`end < start`).
 
-## Tests unitaires (ce que j'ai voulu s�curiser)
+## Tests unitaires (ce que j'ai voulu sécuriser)
 
 Les tests couvrent les cas qui cassent le plus souvent ce type de calcul :
 
-- aucune donn�e,
-- affectation hors p�riode,
-- p�riode invalide,
-- agr�gation multi-cat�gories,
+- aucune donnée,
+- affectation hors période,
+- période invalide,
+- agrégation multi-catégories,
 - cas nominal.
 
 Le fichier principal est :
 `src/app/core/domain/compute-average-load-by-category.spec.ts`
 
-## Hypoth�ses que j'ai prises
+## Hypothéses que j'ai prises
 
-- Le calcul se fait sur des **jours ouvr�s** (lundi -> vendredi).
-- Les donn�es sont mock�es localement (pas d'API dans cette version).
-- Une p�riode invalide est une erreur m�tier, pas un cas silencieux.
+- Le calcul se fait sur des **jours ouvrés** (lundi -> vendredi).
+- Les données sont mockées localement (pas d'API dans cette version).
+- Une période invalide est une erreur métier, pas un cas silencieux.
 
 ## Pourquoi cette architecture
 
-J'ai s�par� le projet pour garder le code lisible :
+J'ai séparé le projet pour garder le code lisible :
 
-- `core/domain` : fonctions m�tier pures,
-- `core/services` : orchestration des donn�es,
+- `core/domain` : fonctions métier pures,
+- `core/services` : orchestration des données,
 - `features/dashboard` : composants et pages.
 
-Le but est de pouvoir tester la logique sans d�pendre de l'UI.
+Le but est de pouvoir tester la logique sans dépendre de l'UI.
 
-## Ce que j'am�liorerais ensuite
+## Ce que j'améliorerais ensuite
 
-- g�rer les jours f�ri�s dans le calcul,
-- brancher une API r�elle,
+- gérer les jours fériés dans le calcul,
+- brancher une API réelle,
 - ajouter encore des tests sur les services,
 - optimiser le bundle initial,
 - permettre le choix de langue utilisateur.
