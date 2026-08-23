@@ -1,0 +1,25 @@
+<div class="guide-transcript" role="log" aria-live="polite">
+  @for (turn of turns; track turn.turnId) {
+    <article
+      class="guide-transcript__turn"
+      [class.guide-transcript__turn--visitor]="turn.actor === 'visitor'"
+      [class.guide-transcript__turn--guide]="turn.actor === 'guide'"
+    >
+      <div class="guide-transcript__bubble">
+        @for (segment of turn.segments; track $index) {
+          @if (segment.kind === 'context') {
+            <span class="guide-transcript__context">
+              {{ 'guide.context.badge.' + segment.screen | translate }}
+            </span>
+          } @else if (segment.kind === 'raw') {
+            <p class="guide-transcript__text">{{ segment.text }}</p>
+          } @else {
+            <p class="guide-transcript__text">
+              {{ segment.translationKey | translate: segment.params }}
+            </p>
+          }
+        }
+      </div>
+    </article>
+  }
+</div>

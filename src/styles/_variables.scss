@@ -17,3 +17,11 @@ $space-5: 1.25rem;
 $breakpoint-tablet: 768px;
 $breakpoint-desktop: 1024px;
 
+// Toolbar « Calculer » — WCAG AA text contrast on dark gradient (ADR-012 / TD-18)
+$toolbar-calculate-btn-bg: #ffffff;
+$toolbar-calculate-btn-bg-hover: #f1f5f9;
+$toolbar-calculate-btn-border: #ffffff;
+$toolbar-calculate-btn-text: #0b1b3a;
+$toolbar-calculate-btn-disabled-bg: #64748b;
+$toolbar-calculate-btn-disabled-text: #ffffff;
+

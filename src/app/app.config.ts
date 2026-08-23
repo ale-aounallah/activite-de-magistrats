@@ -42,7 +42,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(),
     importProvidersFrom(
       TranslateModule.forRoot({
-        defaultLanguage: 'fr',
+        fallbackLang: 'fr',
         loader: {
           provide: TranslateLoader,
           useFactory: httpTranslateLoaderFactory,

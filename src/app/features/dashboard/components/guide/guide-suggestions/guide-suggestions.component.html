@@ -1,0 +1,17 @@
+@if (suggestions.length > 0) {
+  <div class="guide-suggestions">
+    <div class="guide-suggestions__label">{{ 'guide.suggestions.label' | translate }}</div>
+    <div class="guide-suggestions__list">
+      @for (entry of suggestions; track entry.id) {
+        <p-button
+          type="button"
+          styleClass="guide-suggestions__chip"
+          [label]="entry.question"
+          [outlined]="true"
+          size="small"
+          (click)="pick.emit(entry.id)"
+        />
+      }
+    </div>
+  </div>
+}

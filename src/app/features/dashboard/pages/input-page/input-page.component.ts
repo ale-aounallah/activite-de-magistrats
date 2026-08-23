@@ -13,6 +13,7 @@ import { RawTableComponent } from '../../components/raw-table/raw-table.componen
   standalone: true,
   imports: [CardModule, RawTableComponent, TranslateModule],
   templateUrl: './input-page.component.html',
+  styleUrl: './input-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InputPageComponent {

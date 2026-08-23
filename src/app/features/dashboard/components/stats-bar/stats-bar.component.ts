@@ -14,6 +14,7 @@ import type {
   standalone: true,
   imports: [CommonModule, CardModule, TranslateModule],
   templateUrl: './stats-bar.component.html',
+  styleUrl: './stats-bar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StatsBarComponent {

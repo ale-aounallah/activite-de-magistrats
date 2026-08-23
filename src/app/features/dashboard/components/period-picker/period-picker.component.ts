@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { DatePickerModule } from 'primeng/datepicker';
@@ -12,6 +12,8 @@ import { businessDaysInclusive, toUtcDateOnlyFromLocal } from '../../../../core/
   standalone: true,
   imports: [FormsModule, DatePickerModule, ButtonModule, TranslateModule],
   templateUrl: './period-picker.component.html',
+  styleUrl: './period-picker.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PeriodPickerComponent {
   @Input()

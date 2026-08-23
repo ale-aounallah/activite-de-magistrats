@@ -58,6 +58,39 @@
     "globalLoad": "Overall load",
     "etpPerDayAvg": "FTE/day · avg",
     "etpPerDayAvgNa": "Not applicable (no business days in the period)"
+  },
+  "guide": {
+    "fab": {
+      "open": "Open assistant"
+    },
+    "drawer": {
+      "title": "User guide"
+    },
+    "welcome": {
+      "input": "Hello! You are on INPUT: all assignments with no period filter. Pick a question below or type your need.",
+      "result": "Hello! You are on RESULT: summary and details filtered by the selected period.",
+      "generic": "Hello! I can guide you through INPUT, period selection, and RESULT."
+    },
+    "context": {
+      "input": "Context updated: you are on INPUT.",
+      "result": "Context updated: you are on RESULT.",
+      "generic": "Context updated.",
+      "badge": {
+        "input": "INPUT",
+        "result": "RESULT",
+        "unknown": "Dashboard"
+      }
+    },
+    "suggestions": {
+      "label": "Frequently asked"
+    },
+    "composer": {
+      "placeholder": "Ask a question…",
+      "send": "Send"
+    },
+    "fallback": {
+      "answer": "I could not find an exact answer. Use the suggestions above or rephrase your question."
+    }
   }
 }
 

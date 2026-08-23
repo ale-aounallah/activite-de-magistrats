@@ -42,3 +42,11 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# AI engineering OS — local only
+.cursor/
+AGENTS.md
+doc/architecture/
+.playwright-mcp/
+home-*.png
+home-*-snapshot.md

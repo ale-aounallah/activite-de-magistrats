@@ -1,0 +1,212 @@
+:host {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.magistrate-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.avatar {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: #e8efff;
+  color: #1e3a8a;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.magistrate-text {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.magistrate-name {
+  font-weight: 600;
+}
+
+.magistrate-sub {
+  color: var(--text-color-secondary);
+  font-size: 0.85rem;
+}
+
+.magistrate-subheader-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: calc(var(--virtual-scroll-item-size, 52px) - 0.5rem);
+}
+
+.total-etp__label {
+  color: var(--text-color-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 0.35rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  background: var(--surface-0);
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+}
+
+.col-days {
+  text-align: right;
+  width: 8rem;
+}
+
+.col-etp-bar {
+  width: 14rem;
+}
+
+.col-total {
+  text-align: right;
+  width: 7rem;
+}
+
+.etp-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.etp-track {
+  height: 0.625rem;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.etp-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.etp-value {
+  font-variant-numeric: tabular-nums;
+  min-width: 2.5rem;
+  text-align: right;
+  font-weight: 600;
+}
+
+.total-etp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.total-ok {
+  color: #16a34a;
+  font-size: 0.9rem;
+}
+
+.total-warn {
+  color: #f59e0b;
+  font-size: 0.9rem;
+}
+
+:host {
+  --virtual-scroll-item-size: 52px;
+}
+
+:host ::ng-deep .affectations-table table {
+  min-width: 72rem;
+}
+
+:host ::ng-deep .affectations-table--virtual table {
+  min-width: 56rem;
+}
+
+:host ::ng-deep .affectations-table .th-magistrate {
+  min-width: 180px;
+}
+
+:host ::ng-deep .affectations-table .p-datatable-tbody > tr,
+:host ::ng-deep .affectations-table tbody > tr {
+  --category-color: #64748b;
+  --bar-fill-width: 0%;
+}
+
+:host ::ng-deep .affectations-table .p-datatable-tbody > tr .pill,
+:host ::ng-deep .affectations-table tbody > tr .pill {
+  border-color: var(--category-color);
+}
+
+:host ::ng-deep .affectations-table .p-datatable-tbody > tr .dot,
+:host ::ng-deep .affectations-table tbody > tr .dot {
+  background: var(--category-color);
+}
+
+:host ::ng-deep .affectations-table .p-datatable-tbody > tr .etp-fill,
+:host ::ng-deep .affectations-table tbody > tr .etp-fill {
+  width: var(--bar-fill-width);
+  background: var(--category-color);
+}
+
+:host ::ng-deep .affectations-table .p-datatable-tbody > tr .etp-value,
+:host ::ng-deep .affectations-table tbody > tr .etp-value {
+  color: var(--category-color);
+}
+
+:host ::ng-deep .affectations-table .p-datatable-thead > tr > th {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  font-weight: 700;
+  color: #334155;
+}
+
+:host ::ng-deep .affectations-table .p-datatable-tbody > tr > td {
+  border-bottom: 1px solid #eef2f7;
+}
+
+:host ::ng-deep .affectations-table .p-datatable-tbody > tr:hover {
+  background: #f8fafc;
+}
+
+:host ::ng-deep .affectations-table .p-datatable-tbody > tr.group-start > td {
+  border-top: 2px solid #cbd5e1;
+  background-image: linear-gradient(#94a3b8, #94a3b8);
+  background-size: 100% 2px;
+  background-repeat: no-repeat;
+  background-position: 0 -2px;
+}
+
+:host ::ng-deep .affectations-table .p-datatable-tbody > tr.group-start:first-child > td {
+  border-top: 0;
+}
+
+:host ::ng-deep .affectations-table--virtual .magistrate-subheader > td {
+  background: #f8fafc;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
+:host ::ng-deep .affectations-table--virtual .p-virtualscroller-content > table > tbody > tr {
+  height: var(--virtual-scroll-item-size, 52px);
+}

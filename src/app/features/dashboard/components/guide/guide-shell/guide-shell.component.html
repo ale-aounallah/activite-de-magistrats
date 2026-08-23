@@ -1,0 +1,28 @@
+@if (state$ | async; as state) {
+  <p-button
+    type="button"
+    class="guide-fab"
+    icon="pi pi-question-circle"
+    [rounded]="true"
+    [ariaLabel]="'guide.fab.open' | translate"
+    (click)="openDrawer()"
+  />
+
+  <p-drawer
+    [visible]="state.drawerOpen"
+    (visibleChange)="onDrawerVisibleChange($event)"
+    position="right"
+    [header]="'guide.drawer.title' | translate"
+    styleClass="guide-drawer"
+  >
+    <div class="guide-drawer__body">
+      <app-guide-transcript [turns]="state.turns" />
+
+      @if (suggestions$ | async; as suggestions) {
+        <app-guide-suggestions [suggestions]="suggestions" (pick)="onSuggestionPick($event)" />
+      }
+
+      <app-guide-composer (faqQuery)="onFaqQuery($event)" />
+    </div>
+  </p-drawer>
+}

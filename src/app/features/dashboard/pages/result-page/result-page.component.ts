@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, DestroyRef } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  DestroyRef,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
@@ -25,6 +30,7 @@ import { RawTableComponent } from '../../components/raw-table/raw-table.componen
     TranslateModule,
   ],
   templateUrl: './result-page.component.html',
+  styleUrl: './result-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ResultPageComponent {
@@ -45,6 +51,7 @@ export class ResultPageComponent {
     private readonly period: PeriodSelectionService,
     private readonly dashboard: LoadDashboardService,
     private readonly router: Router,
+    private readonly cdr: ChangeDetectorRef,
     destroyRef: DestroyRef,
   ) {
     this.period.selectedPeriod$.pipe(takeUntilDestroyed(destroyRef)).subscribe((p) => {
@@ -55,6 +62,7 @@ export class ResultPageComponent {
       this.selectedPeriodLabel = `${this.formatDate(p.start)} → ${this.formatDate(p.end)}`;
       const r = this.dashboard.compute(p);
       this.applyResult(r);
+      this.cdr.markForCheck();
     });
   }
 
