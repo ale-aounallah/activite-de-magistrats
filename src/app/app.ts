@@ -11,7 +11,6 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class App {
   constructor(translate: TranslateService) {
-    translate.setDefaultLang('fr');
     translate.use('fr');
   }
 }

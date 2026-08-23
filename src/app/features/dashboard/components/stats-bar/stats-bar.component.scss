@@ -1,0 +1,235 @@
+.stats-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  background-image: var(--stat-bg, none);
+  pointer-events: none;
+}
+
+:host ::ng-deep .stat-card .p-card-body {
+  position: relative;
+}
+
+:host ::ng-deep .stat-card--blue {
+  --stat-accent: #60a5fa;
+  --stat-surface: #fff7ed;
+  --stat-bg: radial-gradient(1200px 240px at 15% 0%, rgba(96, 165, 250, 0.22), rgba(96, 165, 250, 0.06) 55%, transparent 75%);
+  border-color: #bfdbfe;
+}
+
+:host ::ng-deep .stat-card--green {
+  --stat-accent: #34d399;
+  --stat-surface: #fff7ed;
+  --stat-bg: radial-gradient(1200px 240px at 15% 0%, rgba(52, 211, 153, 0.18), rgba(52, 211, 153, 0.06) 55%, transparent 75%);
+  border-color: #a7f3d0;
+}
+
+:host ::ng-deep .stat-card--purple {
+  --stat-accent: #a78bfa;
+  --stat-surface: #fff7ed;
+  --stat-bg: radial-gradient(1200px 240px at 15% 0%, rgba(167, 139, 250, 0.18), rgba(167, 139, 250, 0.06) 55%, transparent 75%);
+  border-color: #ddd6fe;
+}
+
+:host ::ng-deep .stat-card--orange {
+  --stat-accent: #fb923c;
+  --stat-surface: #fff7ed;
+  --stat-bg: radial-gradient(1200px 240px at 15% 0%, rgba(251, 146, 60, 0.18), rgba(251, 146, 60, 0.06) 55%, transparent 75%);
+  border-color: #fed7aa;
+}
+
+.stat {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.stat--center {
+  text-align: center;
+  justify-items: center;
+}
+
+.stat--with-icon {
+  padding-right: 2.25rem;
+}
+
+.stat-icon {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.9rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--stat-accent, #94a3b8) 14%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--stat-accent, #94a3b8) 28%, #ffffff);
+  color: color-mix(in srgb, var(--stat-accent, #94a3b8) 75%, #0f172a);
+}
+
+.stat-icon .pi {
+  font-size: 0.95rem;
+}
+
+.stat-label {
+  color: #64748b;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.stat-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.stat-value-na {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.stat-sub {
+  color: #64748b;
+  font-size: 0.85rem;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.stat-mini {
+  margin-top: 0.5rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.stat-mini--tags {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.stat-mini--gauge {
+  margin-top: 0.35rem;
+  display: grid;
+  place-items: center;
+  gap: 0.4rem;
+}
+
+.stat-gauge-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stat-gauge-row--center {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 0.35rem;
+}
+
+.cat-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.cat-tag__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  margin-right: 0.35rem;
+  flex: 0 0 auto;
+}
+
+.cat-tag__text {
+  display: inline-block;
+}
+
+.cat-tag__count {
+  margin-left: 0.45rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.gauge {
+  --gauge-pct: 0%;
+  width: 82px;
+  height: 82px;
+  border-radius: 999px;
+  background: conic-gradient(var(--stat-accent, #94a3b8) var(--gauge-pct), #e2e8f0 0);
+  display: grid;
+  place-items: center;
+}
+
+.gauge__inner {
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  display: grid;
+  place-items: center;
+  gap: 0.2rem;
+  padding: 0.35rem;
+}
+
+.gauge--xl {
+  width: 120px;
+  height: 120px;
+}
+
+.gauge__inner--xl {
+  width: 92px;
+  height: 92px;
+  padding: 0.5rem;
+}
+
+.gauge__pct {
+  font-weight: 800;
+  color: #0f172a;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.gauge__sub {
+  font-size: 0.72rem;
+  color: #64748b;
+  line-height: 1;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

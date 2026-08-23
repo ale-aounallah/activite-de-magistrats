@@ -1,0 +1,57 @@
+{
+  "input": {
+    "welcome": "Bonjour ! Je peux vous aider à comprendre la page de saisie : sélection de période, tableau des affectations et statistiques affichées.",
+    "quickReplies": [
+      {
+        "id": "period-picker",
+        "label": "Comment choisir une période ?",
+        "answer": "Utilisez le sélecteur de dates dans la barre d'outils en haut à droite. Choisissez une date de début et une date de fin (jours ouvrables uniquement), puis cliquez sur « Calculer » pour afficher les résultats."
+      },
+      {
+        "id": "assignments-table",
+        "label": "Que montre le tableau ?",
+        "answer": "Le tableau liste toutes les affectations des magistrats sur l'ensemble des périodes disponibles : magistrat, catégorie, contentieux, période, jours ouvrables et ETP alloué."
+      },
+      {
+        "id": "stats-chips",
+        "label": "À quoi servent les compteurs ?",
+        "answer": "Les pastilles en haut de la carte indiquent le nombre total de magistrats et d'affectations dans les données sources, avant filtrage par période."
+      },
+      {
+        "id": "next-step",
+        "label": "Comment voir les résultats ?",
+        "answer": "Après avoir sélectionné une période valide, cliquez sur « Calculer ». Vous serez redirigé vers la page de résultats avec la synthèse des charges pour cette plage de dates."
+      }
+    ]
+  },
+  "result": {
+    "welcome": "Bonjour ! Je peux vous expliquer la page de résultats : barre de statistiques, synthèse des charges et états vides.",
+    "quickReplies": [
+      {
+        "id": "stats-bar",
+        "label": "Que signifient les statistiques ?",
+        "answer": "La barre de statistiques résume la période analysée : nombre d'affectations, magistrats (dont polyvalents), catégories concernées et charge globale moyenne en ETP/jour."
+      },
+      {
+        "id": "synthesis",
+        "label": "Comment lire la synthèse ?",
+        "answer": "La synthèse combine un graphique (charge moyenne ETP/jour par catégorie) et un tableau détaillé. Chaque catégorie affiche sa charge moyenne calculée sur les jours ouvrables de la période."
+      },
+      {
+        "id": "assignments-scope",
+        "label": "Pourquoi un second tableau ?",
+        "answer": "Le tableau des affectations filtré montre uniquement les lignes correspondant à la période sélectionnée. Chaque ligne est une affectation sur cette plage de dates."
+      },
+      {
+        "id": "empty-state",
+        "label": "Pourquoi « aucune donnée » ?",
+        "answer": "Si la période ne contient aucune affectation ou aucun jour ouvrable, un état vide s'affiche. Utilisez « Changer la période » pour revenir à la saisie et élargir la plage de dates."
+      },
+      {
+        "id": "change-period",
+        "label": "Comment modifier la période ?",
+        "answer": "Cliquez sur « Changer la période » pour revenir à la page de saisie. Le sélecteur de dates vous permettra de choisir une nouvelle plage et de recalculer."
+      }
+    ]
+  }
+}

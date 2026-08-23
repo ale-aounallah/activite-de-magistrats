@@ -1,0 +1,18 @@
+<div class="guide-composer">
+  <input
+    pInputText
+    type="text"
+    class="guide-composer__input"
+    [(ngModel)]="draft"
+    [disabled]="disabled"
+    [placeholder]="'guide.composer.placeholder' | translate"
+    (keydown.enter)="submit()"
+  />
+  <p-button
+    type="button"
+    icon="pi pi-send"
+    [disabled]="disabled || !draft.trim()"
+    [ariaLabel]="'guide.composer.send' | translate"
+    (click)="submit()"
+  />
+</div>

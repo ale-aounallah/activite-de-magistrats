@@ -1,0 +1,51 @@
+@use './variables' as *;
+
+// Page / card chain — allow flex/grid children to shrink below content width
+.app-page,
+.page-grid,
+.p-card,
+.p-card .p-card-body,
+.p-card .p-card-content,
+.card-header,
+.assignments-head,
+.output-grid,
+.output-panel,
+.result-header {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.card-header {
+  flex-wrap: wrap;
+}
+
+// Table hosts — inner horizontal scroll; page must not expand to table min-width
+.result-loads-table,
+app-raw-table,
+app-result-table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+// Calculer button — contrast ≥ 4.5:1 on dark toolbar (TD-18)
+.app-toolbar .period-picker .p-button:not(.p-button-text):not(:disabled) {
+  background: $toolbar-calculate-btn-bg;
+  border-color: $toolbar-calculate-btn-border;
+  color: $toolbar-calculate-btn-text;
+}
+
+.app-toolbar .period-picker .p-button:not(.p-button-text):not(:disabled):hover {
+  background: $toolbar-calculate-btn-bg-hover;
+  border-color: $toolbar-calculate-btn-bg-hover;
+  color: $toolbar-calculate-btn-text;
+}
+
+.app-toolbar .period-picker .p-button:not(.p-button-text):disabled {
+  background: $toolbar-calculate-btn-disabled-bg;
+  border-color: $toolbar-calculate-btn-disabled-bg;
+  color: $toolbar-calculate-btn-disabled-text;
+  opacity: 1;
+}
+

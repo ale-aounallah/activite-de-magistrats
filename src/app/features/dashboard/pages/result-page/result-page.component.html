@@ -60,7 +60,11 @@
         <div class="output-grid">
           <div class="output-panel">
             <div class="panel-title">{{ 'output.avgEtpPerDayByCategory' | translate }}</div>
-            <p-chart type="bar" [data]="chartData" [options]="chartOptions" height="260px" />
+            @defer (on viewport) {
+              <p-chart type="bar" [data]="chartData" [options]="chartOptions" height="260px" />
+            } @placeholder {
+              <div class="chart-placeholder" aria-hidden="true"></div>
+            }
           </div>
 
           <div class="output-panel">

@@ -1,0 +1,57 @@
+{
+  "input": {
+    "welcome": "Hello! I can help you understand the input page: period selection, assignments table, and displayed statistics.",
+    "quickReplies": [
+      {
+        "id": "period-picker",
+        "label": "How do I pick a period?",
+        "answer": "Use the date picker in the top-right toolbar. Select a start and end date (business days only), then click \"Calculate\" to view results."
+      },
+      {
+        "id": "assignments-table",
+        "label": "What does the table show?",
+        "answer": "The table lists all magistrate assignments across all available periods: magistrate, category, litigation, period, business days, and allocated FTE."
+      },
+      {
+        "id": "stats-chips",
+        "label": "What are the counters for?",
+        "answer": "The chips at the top of the card show the total number of magistrates and assignments in the source data, before period filtering."
+      },
+      {
+        "id": "next-step",
+        "label": "How do I see results?",
+        "answer": "After selecting a valid period, click \"Calculate\". You will be redirected to the results page with the workload summary for that date range."
+      }
+    ]
+  },
+  "result": {
+    "welcome": "Hello! I can explain the results page: statistics bar, workload summary, and empty states.",
+    "quickReplies": [
+      {
+        "id": "stats-bar",
+        "label": "What do the statistics mean?",
+        "answer": "The statistics bar summarizes the analyzed period: assignment count, magistrates (including generalists), categories involved, and average overall load in FTE/day."
+      },
+      {
+        "id": "synthesis",
+        "label": "How do I read the summary?",
+        "answer": "The summary combines a chart (average FTE/day by category) and a detailed table. Each category shows its average load computed over business days in the period."
+      },
+      {
+        "id": "assignments-scope",
+        "label": "Why a second table?",
+        "answer": "The filtered assignments table shows only rows matching the selected period. Each row is one assignment within that date range."
+      },
+      {
+        "id": "empty-state",
+        "label": "Why \"no data\"?",
+        "answer": "If the period contains no assignments or no business days, an empty state is shown. Use \"Change period\" to return to input and widen the date range."
+      },
+      {
+        "id": "change-period",
+        "label": "How do I change the period?",
+        "answer": "Click \"Change period\" to return to the input page. The date picker lets you choose a new range and recalculate."
+      }
+    ]
+  }
+}

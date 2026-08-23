@@ -58,6 +58,39 @@
     "globalLoad": "Charge globale",
     "etpPerDayAvg": "ETP/j · moyen",
     "etpPerDayAvgNa": "Non applicable (aucun jour ouvrable dans la période)"
+  },
+  "guide": {
+    "fab": {
+      "open": "Ouvrir l'assistant"
+    },
+    "drawer": {
+      "title": "Guide d'utilisation"
+    },
+    "welcome": {
+      "input": "Bonjour ! Vous consultez la vue INPUT : toutes les affectations, sans filtre de période. Choisissez une question ci-dessous ou saisissez votre besoin.",
+      "result": "Bonjour ! Vous consultez la vue RESULT : synthèse et détail filtrés par la période sélectionnée.",
+      "generic": "Bonjour ! Je peux vous guider entre INPUT, la sélection de période et RESULT."
+    },
+    "context": {
+      "input": "Contexte mis à jour : vous êtes sur INPUT.",
+      "result": "Contexte mis à jour : vous êtes sur RESULT.",
+      "generic": "Contexte mis à jour.",
+      "badge": {
+        "input": "INPUT",
+        "result": "RESULT",
+        "unknown": "Dashboard"
+      }
+    },
+    "suggestions": {
+      "label": "Questions fréquentes"
+    },
+    "composer": {
+      "placeholder": "Posez une question…",
+      "send": "Envoyer"
+    },
+    "fallback": {
+      "answer": "Je n'ai pas trouvé de réponse exacte. Utilisez les suggestions ci-dessus ou reformulez votre question."
+    }
   }
 }
 

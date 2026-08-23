@@ -14,11 +14,14 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { Period } from '../../core/models/load.models';
 import { PeriodSelectionService } from '../../core/services/period-selection.service';
 import { PeriodPickerComponent } from './components/period-picker/period-picker.component';
+import { GuideShellComponent } from './components/guide/guide-shell/guide-shell.component';
+import { resolveGuideContextFromSnapshot } from './components/guide/guide-context.util';
+import type { GuideContext } from './components/guide/models/guide.models';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [RouterOutlet, ToolbarModule, PeriodPickerComponent, TranslateModule],
+  imports: [RouterOutlet, ToolbarModule, PeriodPickerComponent, GuideShellComponent, TranslateModule],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,6 +29,7 @@ import { PeriodPickerComponent } from './components/period-picker/period-picker.
 export class DashboardComponent implements OnInit {
   defaultPeriod: Period = this.buildDefaultPeriod();
   showPeriodPicker = true;
+  guideContext: GuideContext | null = null;
 
   constructor(
     private readonly period: PeriodSelectionService,
@@ -35,19 +39,15 @@ export class DashboardComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.updateToolbarVisibility(this.router.url);
+    this.syncRouteDerivedState();
 
     this.router.events
       .pipe(
         filter((e): e is NavigationEnd => e instanceof NavigationEnd),
         takeUntilDestroyed(this.destroyRef),
       )
-      .subscribe((e) => {
-        this.updateToolbarVisibility(e.urlAfterRedirects);
-        if (e.urlAfterRedirects.includes('/input')) {
-          this.defaultPeriod = this.buildDefaultPeriod();
-          this.period.setSelectedPeriod(this.defaultPeriod);
-        }
+      .subscribe(() => {
+        this.syncRouteDerivedState();
       });
   }
 
@@ -67,13 +67,28 @@ export class DashboardComponent implements OnInit {
     };
   }
 
-  private updateToolbarVisibility(url: string): void {
-    // Calendrier + bouton uniquement sur la page INPUT.
-    // (On laisse le composant dans le DOM et on le masque via CSS pour éviter
-    // les soucis de projection/change detection avec la toolbar PrimeNG.)
-    const next = url.includes('/dashboard/input');
-    if (next !== this.showPeriodPicker) {
-      this.showPeriodPicker = next;
+  private syncRouteDerivedState(): void {
+    const previousContext = this.guideContext;
+    const ctx = resolveGuideContextFromSnapshot(this.router.routerState.snapshot.root);
+    const nextShowPeriodPicker = ctx === 'input';
+    let changed = false;
+
+    if (ctx !== this.guideContext) {
+      this.guideContext = ctx;
+      changed = true;
+    }
+
+    if (nextShowPeriodPicker !== this.showPeriodPicker) {
+      this.showPeriodPicker = nextShowPeriodPicker;
+      changed = true;
+    }
+
+    if (ctx === 'input' && previousContext !== 'input') {
+      this.defaultPeriod = this.buildDefaultPeriod();
+      this.period.setSelectedPeriod(this.defaultPeriod);
+    }
+
+    if (changed) {
       this.cdr.markForCheck();
     }
   }
